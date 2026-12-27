@@ -338,3 +338,60 @@ Edge Array only
 -> Question 3 — Conceptual
 Why do we use sc.parallelize(vertices) instead of directly passing the normal Array to Graph()?
 Because Graph works on RDD 
+
+**** Exploring Graph Data ****
+
+1. Our graph
+              10
+     Aman -------------> Rahul
+                           |
+                           |
+                           | 20
+                           v
+                        Simran
+
+val vertices = Array(
+  (1L, "Aman"),
+  (2L, "Rahul"),
+  (3L, "Simran")
+)
+
+val vRDD = sc.parallelize(vertices)
+
+val edges = Array(
+  Edge(1L, 2L, 10),
+  Edge(2L, 3L, 20)
+)
+
+val eRDD = sc.parallelize(edges)
+
+val graph = Graph(vRDD, eRDD, "nowhere")
+
+2. Accessing vertices — graph.vertices
+To display all vertices in our graph:
+    graph.vertices.collect().foreach(println)
+Output:
+    (1,Aman)
+    (2,Rahul)
+    (3,Simran)
+
+3. Accessing edges — graph.edges
+To display all edges:
+    graph.edges.collect().foreach(println)
+Output:
+    Edge(1,2,10)
+    Edge(2,3,20)
+
+4. Counting vertices and edges
+GraphX provides properties to get the total number of vertices and edges.
+
+A. graph.numVertices
+graph.numVertices
+Output:
+    3
+
+B. graph.numEdges
+graph.numEdges
+Output:
+    2
+
