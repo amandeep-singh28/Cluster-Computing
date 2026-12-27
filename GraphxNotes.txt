@@ -185,3 +185,98 @@ Source ID	            1L
 Destination ID	        2L
 Edge attribute	        1800
 Triplet	            ((1,A),(2,B),1800)
+
+**** Creating a Graph in Scala (GraphX) ****
+1. First, understand what we need
+To create a GraphX graph, we need three things:
+1. Vertex RDD
+2. Edge RDD
+3. Default vertex attribute
+
+2. Step 1 — Import the required libraries
+First, we import the GraphX libraries.
+
+import org.apache.spark._
+import org.apache.spark.rdd.RDD
+import org.apache.spark.graphx._
+
+3. Step 2 — Create the vertices
+Our airport graph contains three airports.
+ID	Airport
+1	SFO
+2	ORD
+3	DFW
+Code:
+val vertices = Array(
+  (1L, "SFO"),
+  (2L, "ORD"),
+  (3L, "DFW")
+)
+
+4. Step 3 — Convert the vertex Array into RDD
+Now we convert our normal Array into an RDD using sc.parallelize().
+val vRDD = sc.parallelize(vertices)
+
+Why?
+Because GraphX works with distributed RDD-based vertex and edge collections.
+To check the first vertex:
+    vRDD.take(1)
+Output:
+    Array((1,SFO))
+
+Remember:
+- vertices = normal Array.
+- vRDD = distributed RDD.
+- take(1) = returns the first element.
+
+5. Step 4 — Create the edges
+Now we connect our airports.
+
+Our three edges are:
+Source	Destination	    Distance
+SFO (1)	ORD (2)	        1800
+ORD (2)	DFW (3)	        800
+DFW (3)	SFO (1)	        1400
+
+Code:
+val edges = Array(
+  Edge(1L, 2L, 1800),
+  Edge(2L, 3L, 800),
+  Edge(3L, 1L, 1400)
+)
+
+Understand this format:
+    Edge(sourceID, destinationID, property)
+
+For example:
+    Edge(1L, 2L, 1800)
+
+Means SFO → ORD, with a distance of 1800 miles.
+
+6. Step 5 — Convert edges into RDD
+Just like vertices, we convert the edge Array into an RDD.
+val eRDD = sc.parallelize(edges)
+
+To check:
+    eRDD.take(2)
+
+Output:
+    Array(
+    Edge(1,2,1800),
+    Edge(2,3,800)
+    )
+
+7. Step 6 — Define the default vertex
+This is an important part of GraphX.
+val nowhere = "nowhere"
+
+What is its purpose?
+Suppose an edge references a vertex ID that does not exist in your vertex RDD.
+The default vertex attribute is used for that missing vertex when GraphX constructs the graph.
+
+For example, if an edge references ID 4 but no vertex with ID 4 exists, GraphX can create a vertex with ID 4 and attribute "nowhere".
+
+8. Step 7 — Create the graph
+Finally, we combine everything.
+val graph = Graph(vRDD, eRDD, nowhere)
+
