@@ -280,3 +280,61 @@ For example, if an edge references ID 4 but no vertex with ID 4 exists, GraphX c
 Finally, we combine everything.
 val graph = Graph(vRDD, eRDD, nowhere)
 
+-> Question 1 — Create a student graph
+Consider this graph:
+
+              10
+     Aman -------------> Rahul
+                           |
+                           |
+                           | 20
+                           v
+                        Simran
+Given:
+- Aman: ID 1
+- Rahul: ID 2
+- Simran: ID 3
+- Aman → Rahul, weight 10
+- Rahul → Simran, weight 20
+
+Your task: Write the complete Scala code to:
+1. Create the vertex Array.
+val vertices = Array(
+    (1L, "Aman"),
+    (2L, "Rahul"),
+    (3L, "Simran")
+)
+
+2. Create the vertex RDD.
+val vRDD = sc.parallelize(vertices)
+
+3. Create the edge Array.
+val edges = Array(
+    Edge(1L, 2L, 10),
+    Edge(2L, 3L, 20)
+)
+
+4. Create the edge RDD.
+val eRDD = sc.parallelize(edges)
+
+5. Define the default vertex.
+val defaultVertex = "nowhere"
+
+6. Create the graph.
+val graph = Graph(vRDD, eRDD, defaultVertex)
+
+-> Question 2 — Change the graph
+Suppose we add another route:
+Edge(3L, 1L, 50)
+
+Which part of your code needs to change?
+A. Vertex Array only
+B. Edge Array only
+C. Default vertex only
+D. Both vertex and edge Arrays
+
+Edge Array only
+
+-> Question 3 — Conceptual
+Why do we use sc.parallelize(vertices) instead of directly passing the normal Array to Graph()?
+Because Graph works on RDD 
