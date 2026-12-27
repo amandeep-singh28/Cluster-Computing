@@ -49,3 +49,139 @@ For example, the edge from SFO to ORD has a distance property of 1800 miles.
 
 5. Regular graph
 A regular graph is a graph in which every vertex has the same degree (same number of connections).
+
+**** Property Graph and Its Components ****
+1. What is a Property Graph?
+A Property Graph is a graph in which both vertices and edges can have their own properties (attributes).
+
+Remember our airport example?
+        AIRPORT NETWORK
+
+        1800 miles
+   SFO <------------- ORD
+    ^                  |
+     \                 |
+      \ 1400 miles     | 800 miles
+       \               |
+        \              v
+         DFW <---------
+
+
+Vertices (Nodes):
+- SFO
+- ORD
+- DFW
+
+Edges (Connections):
+- ORD → SFO : 1800 miles
+- ORD → DFW : 800 miles
+- DFW → SFO : 1400 miles
+
+Edge Properties:
+- 1800, 800 and 1400 represent distances
+  between airports.
+
+2. Components of a Property Graph
+There are four important components you must understand.
+
+A. Vertex ID
+Every vertex has a unique ID.
+
+For example:
+Vertex ID	Airport
+1	        SFO
+2	        ORD
+3	        DFW
+
+In GraphX, Vertex ID is of type Long.
+(1L, "SFO")
+(2L, "ORD")
+(3L, "DFW")
+
+Here:
+- 1L = Vertex ID.
+- "SFO" = Vertex Attribute.
+
+- Why 1L and not 1?
+Because GraphX uses Long as the vertex ID type. The L suffix specifies a Long integer in Scala.
+
+B. Vertex Attribute
+A vertex attribute is information associated with a vertex.
+
+For example:
+(1L, "SFO")
+Here "SFO" is the vertex attribute.
+
+It can also contain multiple values:
+(1L, ("SFO", "USA"))
+
+Now the vertex has two attributes:
+- Airport name: SFO
+- Country: USA
+
+C. Edge
+An edge represents a connection between two vertices.
+An edge has three parts:
+Edge(srcId, dstId, attr)
+
+Component	    Meaning
+srcId	    Source vertex ID
+dstId	    Destination vertex ID
+attr	    Edge attribute
+Example:
+Edge(1L, 2L, 1800)
+
+Means:
+- Source = Vertex 1 (SFO)
+- Destination = Vertex 2 (ORD)
+- Distance = 1800 miles
+
+D. Triplets — Very Important!
+
+A Triplet combines:
+1. Source vertex and its attribute.
+2. Destination vertex and its attribute.
+3. Edge attribute.
+Suppose we have:
+Edge(1L, 2L, 1800)
+
+And our vertices are:
+(1L, "SFO")
+(2L, "ORD")
+
+The corresponding triplet is:
+((1,SFO), (2,ORD), 1800)
+
+In GraphX, you can access triplet information using:
+Expression	            Meaning
+triplet.srcId	    Source vertex ID
+triplet.dstId	    Destination vertex ID
+triplet.srcAttr	    Source vertex attribute
+triplet.dstAttr	    Destination vertex attribute
+triplet.attr	    Edge attribute
+
+3. Let's understand all four components together
+Consider this example:
+A ──1800──→ B ──800──→ C
+
+Vertices:
+val vertices = Array(
+  (1L, "A"),
+  (2L, "B"),
+  (3L, "C")
+)
+
+Edges:
+val edges = Array(
+  Edge(1L, 2L, 1800),
+  Edge(2L, 3L, 800)
+)
+
+Now let's identify the components:
+Concept	                Example
+Vertex ID	            1L
+Vertex attribute	    A
+Source ID	            1L
+Destination ID	        2L
+Edge attribute	        1800
+Triplet	            ((1,A),(2,B),1800)
