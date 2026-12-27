@@ -1,0 +1,51 @@
+**** Introduction to Graph theory and Graphx ****
+
+1. What is a graph?
+A graph is a mathematical structure used to represent relationships between different objects.
+
+It consists of two main components:
+- Vertex (plural: vertices): Represents an object.
+- Edge: Represents a relationship or connection between objects.
+
+2. Directed vs Undirected Graph
+This is very important for exams.
+
+A. Undirected graph
+
+An undirected graph has edges without a specific direction.
+
+Example: Facebook friendship. If Aman is Rahul's friend, Rahul is also Aman's friend.
+
+B. Directed graph
+
+A directed graph has edges with a specific direction.
+
+Example: Instagram following. Aman can follow Rahul without Rahul following Aman.
+
+3. What is GraphX?
+
+GraphX is an Apache Spark component used for graph-parallel computations.
+
+In simple words:
+    GraphX allows us to store, process and analyse graphs using Apache Spark.
+
+For example:
+- Social networks: Find influential users.
+- Airports: Analyse routes and distances.
+- Recommendation systems: Analyse relationships.
+- Networks: Study connections between devices.
+
+4. What is a Property Graph?
+This is one of the most important concepts in your PPT.
+
+A property graph is a graph where both vertices and edges can have attributes (properties).
+
+Here:
+- Vertices: SFO, ORD, DFW.
+- Vertex properties: Airport names.
+- Edges: Routes connecting airports.
+- Edge properties: Distance between airports.
+For example, the edge from SFO to ORD has a distance property of 1800 miles.
+
+5. Regular graph
+A regular graph is a graph in which every vertex has the same degree (same number of connections).
