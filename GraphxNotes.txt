@@ -591,3 +591,86 @@ Output:
 Distance 1800 from SFO to ORD.
 Distance 1400 from DFW to SFO.
 Distance 800 from ORD to DFW.
+
+
+**** Degree Calculations in GraphX ****
+
+1. First, what is Degree?
+The degree of a vertex tells us how many edges are connected to it.
+
+For a directed graph, we distinguish between incoming and outgoing edges.
+- In-degree: Number of edges coming into a vertex.
+- Out-degree: Number of edges going out from a vertex.
+- Total degree: Sum of incoming and outgoing edges.
+
+2. Understand using a diagram
+We have three directed edges:
+Edge(1L, 2L, 1800)  // 1 → 2
+Edge(2L, 3L, 800)   // 2 → 3
+Edge(3L, 1L, 1400)  // 3 → 1
+
+Let's calculate manually.
+Vertex	    Incoming edges	Outgoing edges
+1 (SFO)	    1 (from 3)	    1 (to 2)
+2 (ORD)	    1 (from 1)	    1 (to 3)
+3 (DFW)	    1 (from 2)	    1 (to 1)
+Every vertex has one incoming and one outgoing edge.
+
+3. In-degree — graph.inDegrees
+In-degree counts how many edges are coming into each vertex.
+
+For example:
+- Vertex 1 receives an edge from vertex 3.
+- Vertex 2 receives an edge from vertex 1.
+- Vertex 3 receives an edge from vertex 2.
+GraphX command:
+    val f = graph.inDegrees
+    f.collect()
+Output:
+    (1,1)
+    (2,1)
+    (3,1)
+
+How to read (1,1)?
+- First 1 = Vertex ID.
+- Second 1 = Number of incoming edges.
+
+4. Out-degree — graph.outDegrees
+Out-degree counts how many edges are going out from each vertex.
+
+For example:
+- Vertex 1 sends an edge to vertex 2.
+- Vertex 2 sends an edge to vertex 3.
+- Vertex 3 sends an edge to vertex 1.
+
+GraphX command:
+    val fv = graph.outDegrees
+    fv.collect()
+Output:
+    (1,1)
+    (2,1)
+    (3,1)
+
+Again, every vertex has one outgoing edge.
+5. Total degree — graph.degrees
+Total degree is the sum of incoming and outgoing edges.
+Degree(v)=InDegree(v)+OutDegree(v)
+
+For our graph:
+Vertex	In-degree	Out-degree	Total degree
+1	        1	        1	        2
+2	        1	        1	        2
+3	        1	        1	        2
+
+GraphX command:
+    val totalDegrees = graph.degrees
+    totalDegrees.collect()
+Output:
+    (1,2)
+    (2,2)
+    (3,2)
+
+Remember this
+- inDegrees → Incoming connections.
+- outDegrees → Outgoing connections.
+- degrees → Total connections.
