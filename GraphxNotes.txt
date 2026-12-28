@@ -506,3 +506,88 @@ Check:
 - 1400 > 1000 → True
 
 Output: 2
+
+**** Graph Triplets and Sorting ****
+
+1. First, what is a Graph Triplet?
+Remember our airport graph?
+
+A Graph Triplet combines three things:
+1. Source vertex (ID + attribute)
+2. Destination vertex (ID + attribute)
+3. Edge attribute
+In simple words, it tells us:
+
+Who is connected to whom, and what information belongs to their connection?
+
+2. Understand the structure
+Suppose we have:
+Edge(1L, 2L, 1800)
+
+And vertices:
+(1L, "SFO")
+(2L, "ORD")
+
+The triplet becomes:
+((1,SFO), (2,ORD), 1800)
+
+3. Accessing Graph Triplets using graph.triplets
+GraphX provides a property called triplets to access all triplets in a graph.
+graph.triplets
+
+
+To display them:
+graph.triplets.collect().foreach(println)
+
+4. Important triplet attributes
+When working with triplets, GraphX gives us these useful fields:
+Attribute	    What it accesses
+srcId	    Source vertex ID
+dstId	    Destination vertex ID
+srcAttr	    Source vertex attribute
+dstAttr	    Destination vertex attribute
+attr	    Edge attribute
+
+For example:
+graph.triplets.map(t => t.srcAttr)
+Returns source vertex attributes.
+
+graph.triplets.map(t => t.dstAttr)
+Returns destination vertex attributes.
+
+graph.triplets.map(t => t.attr)
+Returns edge attributes.
+
+And this:
+graph.triplets.map(t =>
+  (t.srcAttr, t.dstAttr, t.attr)
+)
+Produces records containing the source name, destination name and edge attribute.
+
+5. Sorting Triplets using sortBy()
+Now comes the interesting part.
+Suppose we want to find the longest airport routes first.
+
+Our distances are:
+Route	    Distance
+SFO → ORD	    1800
+ORD → DFW	    800
+DFW → SFO	    1400
+
+We use:
+graph.triplets.sortBy(_.attr, ascending = false).collect().foreach(println)
+
+6. Complete code from your teacher's PPT
+Your teacher combines sortBy(), map() and collect():
+
+graph.triplets.sortBy(_.attr, ascending = false).map(triplet =>
+  "Distance " + triplet.attr.toString +
+  " from " + triplet.srcAttr +
+  " to " + triplet.dstAttr + "."
+).collect.foreach(println)
+
+
+Output:
+Distance 1800 from SFO to ORD.
+Distance 1400 from DFW to SFO.
+Distance 800 from ORD to DFW.
