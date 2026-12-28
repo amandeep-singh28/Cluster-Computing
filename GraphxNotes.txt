@@ -395,3 +395,114 @@ graph.numEdges
 Output:
     2
 
+**** Filtering and Querying Graphs ****
+
+1. Filtering edges
+Suppose our airport graph has these edges:
+val edges = Array(
+  Edge(1L, 2L, 1800),
+  Edge(2L, 3L, 800),
+  Edge(3L, 1L, 1400)
+)
+
+Imagine the edge attribute represents distance in kilometres.
+Airport routes
+1 → 2
+1800 km
+
+2 → 3
+800 km
+
+3 → 1
+1400 km
+
+
+What if we want only routes whose distance is greater than 1000?
+We use the filter() operation.
+graph.edges.filter {
+  case Edge(src, dst, prop) => prop > 1000
+}.collect().foreach(println)
+
+Output:
+Edge(1,2,1800)
+Edge(3,1,1400)
+
+2. Filtering vertices
+We can also filter vertices using conditions.
+
+For example, suppose our vertices contain student details:
+val vertices = Array(
+  (1L, ("Aman", 85)),
+  (2L, ("Rahul", 72)),
+  (3L, ("Simran", 92))
+)
+
+Here, each vertex has a name and marks.
+
+To find students scoring above 80:
+    graph.vertices.filter {
+    case (id, (name, marks)) => marks > 80
+    }.collect().foreach(println)
+
+Output:
+    (1,(Aman,85))
+    (3,(Simran,92))
+
+2. Filtering vertices
+We can also filter vertices using conditions.
+
+For example, suppose our vertices contain student details:
+    val vertices = Array(
+    (1L, ("Aman", 85)),
+    (2L, ("Rahul", 72)),
+    (3L, ("Simran", 92))
+    )
+Here, each vertex has a name and marks.
+
+To find students scoring above 80:
+    graph.vertices.filter {
+    case (id, (name, marks)) => marks > 80
+    }.collect().foreach(println)
+
+Output:
+    (1,(Aman,85))
+    (3,(Simran,92))
+
+3. Another way to filter edges
+
+graph.edges.filter(e => e.srcId > e.dstId).count
+
+Output:
+    1
+
+
+Let's practise with more examples
+Using the same graph:
+    Edge(1L, 2L, 1800)
+    Edge(2L, 3L, 800)
+    Edge(3L, 1L, 1400)
+
+Example 1: Source ID is less than destination ID
+    graph.edges.filter(e => e.srcId < e.dstId).count()
+
+Check:
+- 1 < 2 → True
+- 2 < 3 → True
+- 3 < 1 → False
+Output: 2
+
+Example 2: Source ID equals destination ID
+    graph.edges.filter(e => e.srcId == e.dstId).count()
+
+No edge has equal source and destination IDs.
+Output: 0
+
+Example 3: Edge attribute greater than 1000
+    graph.edges.filter(e => e.attr > 1000).count()
+
+Check:
+- 1800 > 1000 → True
+- 800 > 1000 → False
+- 1400 > 1000 → True
+
+Output: 2
