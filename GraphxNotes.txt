@@ -674,3 +674,148 @@ Remember this
 - inDegrees → Incoming connections.
 - outDegrees → Outgoing connections.
 - degrees → Total connections.
+
+**** PageRank Algorithm in GraphX ****
+This is a really interesting algorithm because it helps us identify which vertex is more important in a network.
+For example:
+- Which webpage is more important?
+- Which person is more influential in a social network?
+- Which website receives more important references?
+That's where PageRank comes in.
+
+1. What is PageRank?
+PageRank is an algorithm used to calculate the importance or ranking of vertices in a graph.
+
+The basic idea:
+    A vertex becomes important when other important vertices point towards it.
+
+Imagine two people recommend you. If those people are themselves influential, their recommendations carry more weight.
+This is the intuition behind PageRank.
+
+2. Understand the social network from your teacher's notes
+Your teacher uses a social network containing four people:
+Vertex ID	Person	    Position
+2	        istoica	    Professor
+3	        rxin	    Student
+5	        franklin	Professor
+7	        jgonzal	    Postdoc
+
+The connections are:
+2 → 5 → 3 → 7
+    └────────→ 7
+
+Let's understand the arrows:
+- 2 → 5: istoica points to franklin.
+- 5 → 3: franklin points to rxin.
+- 3 → 7: rxin points to jgonzal.
+- 5 → 7: franklin also points directly to jgonzal.
+
+                 SOCIAL NETWORK
+
+                  2 — istoica
+                   Professor
+                       |
+                       v
+                  5 — franklin
+                   Professor
+                    /    \
+                   v      v
+             3 — rxin   7 — jgonzal
+              Student     Postdoc
+                   \      ^
+                    \    /
+                     --->
+
+Notice that vertex 7 receives two incoming connections: from vertex 3 and vertex 5.
+
+This makes it an interesting candidate for a high PageRank score.
+
+3. Create the graph in Scala
+Let's understand the teacher's code.
+
+Step A — Create vertices
+val vertices = Array(
+  (3L, ("rxin", "student")),
+  (7L, ("jgonzal", "postdoc")),
+  (5L, ("franklin", "prof")),
+  (2L, ("istoica", "prof"))
+)
+
+val vRDD = sc.parallelize(vertices)
+Each vertex contains:
+- Vertex ID
+- Person's name
+- Position
+
+Step B — Create edges
+val edges = Array(
+  Edge(3L, 7L, "collab"),
+  Edge(5L, 3L, "advisor"),
+  Edge(2L, 5L, "colleague"),
+  Edge(5L, 7L, "pi")
+)
+val eRDD = sc.parallelize(edges)
+The edge attributes describe the relationships.
+
+Step C — Define default vertex and create graph
+val defaultUser = ("john doe", "missing")
+val graph = Graph(vRDD, eRDD, defaultUser)
+
+Now our social network graph is ready.
+
+4. Calculate PageRank using GraphX
+Now comes the main command:
+val rank = graph.pageRank(0.0001).vertices
+
+
+Let's break it down:
+Code	            Meaning
+graph	    Our social network graph
+pageRank()	Calculates PageRank scores
+0.0001	    Convergence tolerance
+.vertices	Retrieves the PageRank score for each vertex
+rank	    Stores the resulting VertexRDD
+
+What is convergence tolerance?
+This is an important exam concept.
+PageRank repeatedly recalculates scores until the changes become sufficiently small.
+The value 0.0001 controls how small those changes should become before the calculation stops.
+- Smaller tolerance → generally more iterations and greater precision.
+- Larger tolerance → generally faster computation but less precision.
+For example:
+    graph.pageRank(0.0001)
+    val rank = graph.pageRank(0.0001).vertices
+
+uses a smaller tolerance than:
+    graph.pageRank(0.01)
+
+5. Display the PageRank results
+Your teacher uses:
+    println(rank.collect().mkString("\n"))
+
+Output:
+    (2,0.5037267911816329)
+    (3,0.8997819807481918)
+    (5,0.9318945636860209)
+    (7,1.6645966643841548)
+
+Let's understand the output:
+Each record contains:
+(Vertex ID, PageRank Score)
+
+Vertex ID	Person	    PageRank
+2	        istoica	    0.5037
+3	        rxin	    0.8998
+5	        franklin	0.9319
+7	        jgonzal	    1.6646
+
+Highest PageRank
+Vertex 7 — jgonzal
+
+Why?
+1. It receives a connection from vertex 3.
+2. It also receives a connection directly from vertex 5.
+3. Vertex 5 itself receives a connection from vertex 2.
+So jgonzal receives links from two vertices, including one that is itself connected to another vertex.
+
+This is the intuition behind PageRank: incoming links matter, and the importance of the linking vertices matters too.
