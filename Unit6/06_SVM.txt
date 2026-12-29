@@ -1,0 +1,43 @@
+(i) Classification algorithm
+(ii) It makes use of hyperplane as a decision boundary to separate classes
+(iii) Supervised learning algorithm
+(iv) It separates data by finding the best hyperplane with maximumn margin
+(v) It uses kernal tricks to handle non linear data
+ 
+Hard marginal plane = When there are no incorrect points between the marginal plane
+Soft marginal plane = When there are incorrect points between the marginal plane
+- Linear Kernel
+- Polynomial Kernel
+- RBF (Radial Basis Function)
+- Sigmoid Kernel
+
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.getOrCreate()
+data = spark.read.csv("E:/Cluster Computing/Dataset/student_pass_fail_svm.csv", header = True, inferSchema = True)
+data.show
+
+from pyspark.ml.feature import StringIndexer
+indexer = StringIndexer(inputCol = "Result", outputCol = "ResultIndexed")
+data1 = indexer.fit(data)
+data = data1.transform(data)
+
+from pyspark.ml.feature import VectorAssembler
+assembler = VectorAssembler(inputCols = ["Hours_Studied", "Attendance", "Assignment_Score"], outputCol = "features")
+data = assembler.transform(data)
+
+train_data, test_data = data.randomSplit([0.8, 0.2], seed = 42)
+
+from pyspark.ml.classification import LinearSVC
+svm = LinearSVC(featuresCol = "features", labelCol = "ResultIndexed")
+svm_model = svm.fit(train_data)
+predictions = svm_model.transform(test_data)
+
+from pyspark.ml.evaluation import MulticlassClassificationEvaluator
+
+for metric in ["accuracy", "weightedPrecision", "weightedRecall"]:
+    evaluate = MulticlassClassificationEvaluator(
+        metricName = metric,
+        labelCol = "ResultIndexed",
+        predictionCol = "prediction"
+    )
+    print(f"{metric}->{evaluate.evaluate(predictions)}")
