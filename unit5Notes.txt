@@ -55,3 +55,68 @@ Some important advantages:
 1. Real-time data streaming: Transmits data continuously.
 2. Scalability: Can handle large amounts of data.
 
+Topic 2: Apache Kafka Cluster Architecture
+1. What is a Kafka Cluster?
+A Kafka Cluster is a group of multiple Kafka brokers working together to manage, store and distribute messages.
+
+In simple words:
+    Instead of depending on one server, Kafka can use multiple servers (brokers) to handle large amounts of data.
+
+           KAFKA CLUSTER
+                 |
+       +---------+---------+
+       |         |         |
+    Broker 1  Broker 2  Broker 3
+
+2. What is a Broker?
+A Broker is an individual Kafka server responsible for receiving, storing and delivering messages.
+
+For example:
+- Broker 1 stores some messages.
+- Broker 2 stores other messages.
+- Broker 3 stores replicated copies.
+Multiple brokers together form a Kafka cluster.
+
+3. What is a Partition?
+This is a very important concept.
+
+A Partition is a smaller, ordered section of a Kafka topic where messages are stored.
+Suppose we have a topic:
+    vehicle_speed
+It contains thousands of vehicle speed readings.
+Kafka can divide this topic into three partitions
+
+Why partitions?
+1. Distribute data across brokers.
+2. Allow parallel processing.
+3. Improve scalability and throughput.
+
+4. What is Replication?
+Replication means maintaining copies of partitions across different brokers.
+Why?
+Suppose Broker 1 crashes. If another broker has a replicated copy, Kafka can continue operating using that copy.
+Two important terms:
+- Leader: The replica that handles reads and writes for that partition.
+- Follower: Replicas that copy data from the leader.
+
+5. Important architecture terms
+Term	        Meaning
+Cluster	    Group of Kafka brokers
+Broker	    Individual Kafka server
+Topic	    Category of messages
+Partition	Division of a topic
+Replica	    Copy of a partition
+Leader	    Replica handling reads and writes
+Follower	Replica that copies leader data
+Offset	    Position of a message within a partition
+
+What is an Offset?
+Every message in a partition gets a sequential number called an offset.
+Example:
+    Partition 0
+Message A → Offset 0
+Message B → Offset 1
+Message C → Offset 2
+Message D → Offset 3
+
+A consumer uses offsets to track its reading position.
