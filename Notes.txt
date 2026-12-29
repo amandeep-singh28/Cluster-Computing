@@ -268,6 +268,116 @@ val arr2 = arr1.map(_ * 2)
 val arr = Array.range(0, 10)
 arr.foreach(println)
 
+# ArrayBuffer
+
+- What is ArrayBuffer?
+ArrayBuffer is a mutable collection in Scala that stores multiple elements of the same type.
+
+The main difference is:
+- Array: Mutable, but its size is fixed after creation.
+- ArrayBuffer: Mutable, and its size can grow or shrink dynamically.
+
+2. Creating an ArrayBuffer
+First, import it:
+import scala.collection.mutable.ArrayBuffer
+
+Create an ArrayBuffer:
+    var arr = ArrayBuffer(10, 20, 30, 40, 50)
+    println(arr)
+
+Output:
+    ArrayBuffer(10, 20, 30, 40, 50)
+
+3. Adding elements
+Unlike a normal Array, you can add elements dynamically.
+Using +=:
+    arr += 60
+    println(arr)
+Output:
+    ArrayBuffer(10, 20, 30, 40, 50, 60)
+
+Using append():
+    arr.append(70)
+
+Using += to add multiple elements:
+    arr += (80, 90, 100)
+
+4. Removing elements
+You can remove elements using -= or remove().
+    arr -= 30
+
+Removes the element with value 30.
+    arr.remove(0)
+
+Removes the element at index 0.
+
+Remember:
+    -= removes an element by value.
+    remove(index) removes an element by index.
+
+5. Accessing and updating elements
+Just like Array:
+    val arr = ArrayBuffer(17, 34, 23, 6, 50)
+
+// Accessing
+val ele = arr(3)
+println(ele)  // 6
+
+// Updating
+arr(0) = 100
+println(arr)
+
+Output:
+100, 34, 23, 6, 50
+
+The difference is that ArrayBuffer allows both element updates and size changes.
+
+6. ArrayBuffer length and size
+val arr = ArrayBuffer(10, 20, 30, 40)
+
+println(arr.length) // 4
+println(arr.size)   // 4
+
+Both return the number of elements.
+
+7. ArrayBuffer filter() and map()
+Good news! These work almost exactly like they do with Array.
+filter() — Select elements based on a condition
+val arr = ArrayBuffer.range(0, 10)
+val arr2 = arr.filter(x => x % 2 == 0)
+println(arr2)
+
+Output:
+    ArrayBuffer(0, 2, 4, 6, 8)
+
+Short form:
+    val arr2 = arr.filter(_ % 2 == 0)
+
+map() — Transform every element
+
+val arr = ArrayBuffer.range(0, 10)
+val arr2 = arr.map(x => x * 2)
+println(arr2)
+
+Output:
+    ArrayBuffer(0, 2, 4, 6, 8, 10, 12, 14, 16, 18)
+
+Short form:
+    val arr2 = arr.map(_ * 2)
+
+Important: filter() and map() return a new collection. They do not modify the original ArrayBuffer.
+
+8. foreach()
+Same as Array:
+val arr = ArrayBuffer.range(0, 5)
+arr.foreach(println)
+Output:
+0
+1
+2
+3
+4
+
 # List (Immutable, Ordered, Duplicates, Indexing)
 val list1 = List("a","b","c","d","e")
 
