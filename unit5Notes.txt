@@ -120,3 +120,43 @@ Message C → Offset 2
 Message D → Offset 3
 
 A consumer uses offsets to track its reading position.
+
+Topic 3: Apache Kafka Installation and Setup
+
+(i) Start Zookeeper
+cd C:\kafka
+bin\windows\zookeeper-server-start.bat config\zookeeper.properties
+
+What happens?
+- ZooKeeper starts.
+- It listens on port 2181.
+- Kafka will use ZooKeeper to manage cluster metadata.
+
+(ii) Start Kafka Broker
+cd C:\kafka
+bin\windows\kafka-server-start.bat config\server.properties
+
+(iii) Verify Kafka is running
+netstat -ano | findstr :9092
+If Kafka is running, you should see something similar to:
+    TCP    127.0.0.1:9092    0.0.0.0:0    LISTENING
+
+Open your third CMD window (the one shown in your screenshot).
+
+Execute:
+cd C:\kafka
+Now create the topic:
+bin\windows\kafka-topics.bat --create --topic vehicle_speed --bootstrap-server localhost:9092
+
+What does this command mean?
+Command	                                Purpose
+kafka-topics.bat	                Manages Kafka topics
+--create	                        Creates a new topic
+--topic vehicle_speed	            Specifies its name
+--bootstrap-server localhost:9092	Connects to your Kafka broker
+
+Expected output:
+Created topic vehicle_speed.
+
+Then describe it:
+bin\windows\kafka-topics.bat --describe --topic vehicle_speed --bootstrap-server localhost:9092
