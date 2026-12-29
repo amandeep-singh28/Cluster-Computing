@@ -160,3 +160,39 @@ Created topic vehicle_speed.
 
 Then describe it:
 bin\windows\kafka-topics.bat --describe --topic vehicle_speed --bootstrap-server localhost:9092
+
+3. Understanding Producer and Consumer
+
+Step A: Start the Producer
+Open a fourth CMD window.
+cd C:\kafka
+
+Execute:
+bin\windows\kafka-console-producer.bat --topic vehicle_speed --bootstrap-server localhost:9092
+
+You'll see a prompt similar to:
+>
+
+Now type:
+65
+92
+75
+105
+Press Enter after each reading.
+
+What just happened?
+Your console producer sent these four messages to the vehicle_speed topic.
+
+Step B: Start the Consumer
+Open another CMD window.
+Execute:
+cd C:\kafka
+
+Run:
+bin\windows\kafka-console-consumer.bat --topic vehicle_speed --from-beginning --bootstrap-server localhost:9092
+
+You should see:
+65
+92
+75
+105
