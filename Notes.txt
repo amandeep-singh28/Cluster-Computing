@@ -379,6 +379,7 @@ Output:
 4
 
 # List (Immutable, Ordered, Duplicates, Indexing)
+Used Linked-list type of structure
 val list1 = List("a","b","c","d","e")
 
 val list = "a" :: "b" :: "c" :: Nil // Nil is important as it indicates the end of the list
@@ -402,7 +403,8 @@ val list3 = "l" :: list2
 (iv) ::: -> Concatenate lists
 val list5 = list4 ::: list3
 
-# Vector (Immutable)
+# Vector (Immutable, Duplicates)
+Used Tree Based structure
 val vector1 = Vector(1,2,3,4,5)
 
 You can append:
