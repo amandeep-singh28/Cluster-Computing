@@ -1,0 +1,57 @@
+Topic 1: Fundamentals of Apache Kafka
+1. What is Apache Kafka?
+Apache Kafka is an open-source distributed event streaming platform used to transmit, store and process data in real time.
+In simple words:
+    Imagine a transportation company wants to monitor the speed of hundreds of vehicles.
+
+Every vehicle continuously generates speed information:
+    Vehicle 101 → 65 km/h
+    Vehicle 102 → 92 km/h
+    Vehicle 103 → 75 km/h
+    Vehicle 104 → 105 km/h
+
+The company wants to receive these readings immediately.
+Kafka helps transmit this information from the vehicles to the applications that need it.
+
+2. Important Kafka Terminologies
+Let's understand five important terms.
+
+A. Producer
+A Producer is an application that sends messages to Kafka.
+Example:
+    A vehicle generates its speed reading and sends it to Kafka.
+    Vehicle → Producer → Sends speed reading
+
+B. Consumer
+A Consumer is an application that receives messages from Kafka.
+Example:
+    A monitoring application receives the speed readings and displays them.
+    Kafka → Consumer → Displays speed reading
+
+C. Topic
+A Topic is a logical category or name under which Kafka stores messages.
+Think of it as a channel.
+For our ETE question:
+    Topic Name: vehicle_speed
+
+All vehicle speed readings will be sent to this topic.
+
+D. Broker
+A Broker is a Kafka server that receives, stores and delivers messages.
+Think of it as a server responsible for managing Kafka messages.
+
+E. Message
+A Message is the actual information transmitted through Kafka.
+Example:
+    Vehicle_ID: 101
+    Speed: 85 km/h
+This is one message.
+
+3. How does Kafka work?
+Producer → Topic → Broker → Consumer
+
+4. Why do we use Kafka?
+Some important advantages:
+1. Real-time data streaming: Transmits data continuously.
+2. Scalability: Can handle large amounts of data.
+
